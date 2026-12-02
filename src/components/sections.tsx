@@ -177,9 +177,9 @@ export function RunSection() {
         <Reveal>
           <SectionHeading eyebrow="Reproduce" title="Run the notebooks yourself" />
           <p className="max-w-2xl text-muted">
-            Download the repository from GitHub (<strong className="text-fg">Code → Download ZIP</strong>), then in the
-            folder with <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-sm">requirements.txt</code>{" "}
-            run:
+            Download a project repository from GitHub (<strong className="text-fg">Code → Download ZIP</strong>), open a
+            terminal in its folder (the one with{" "}
+            <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-sm">requirements.txt</code>) and run:
           </p>
         </Reveal>
         <Reveal delay={100} className="max-w-3xl">

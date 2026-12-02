@@ -34,14 +34,14 @@ I’m a third-year Data Science and Statistics student at SDU University in Kaza
 
 ## Run the notebooks
 
-Each project page links to the notebook, its input data and one key chart. To reproduce the results, extract the full portfolio, open a terminal in the directory containing `requirements.txt` and run these commands with Python 3.12.
+Each project folder has its own `requirements.txt`. Extract the portfolio, open a terminal in the project folder you want (for example `02-late-deliveries-sql`) and run these commands with Python 3.12.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Open a project notebook in JupyterLab and select **Kernel → Restart Kernel and Run All Cells**. Each notebook reads its own `data` folder. The saved snapshots are sufficient for every analysis.
+Open the project notebook in JupyterLab and select **Kernel → Restart Kernel and Run All Cells**. Each notebook reads its own `data` folder. The saved snapshots are sufficient for every analysis.
 
 ## Website
 
