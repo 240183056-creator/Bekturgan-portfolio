@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ colour tokens
+   Dark is the default. Adding the `light` class to <html> swaps every token. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0f14;
+  --surface: #111823;
+  --surface-2: #172130;
+  --line: #223043;
+  --fg: #e8eef5;
+  --muted: #93a1b5;
+  --brand: #2dd4bf; /* teal – fills, bars, focus */
+  --brand-ink: #04211e; /* text on top of --brand */
+  --link: #5eead4; /* teal – text and links */
+  --accent: #fbbf24; /* amber – small highlights only */
+  --g1: #5eead4;
+  --g2: #38bdf8;
+  --g3: #fbbf24;
+  --glow-a: rgba(45, 212, 191, 0.2);
+  --glow-b: rgba(56, 189, 248, 0.16);
+  --glow-c: rgba(251, 191, 36, 0.1);
+  --code-bg: #0d141d;
+  --tok-kw: #7dd3fc;
+  --tok-str: #fcd34d;
+  --tok-num: #fdba74;
+  --tok-com: #64748b;
+  --tok-fn: #5eead4;
+  --tok-bi: #99f6e4;
+  --tok-lit: #fda4af;
+}
+
+.light {
+  color-scheme: light;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-2: #eef2f6;
+  --line: #d6dee6;
+  --fg: #0f1a24;
+  --muted: #536171;
+  --brand: #14b8a6;
+  --brand-ink: #03201c;
+  --link: #0b7a6e;
+  --accent: #b45309;
+  --g1: #0d9488;
+  --g2: #0284c7;
+  --g3: #d97706;
+  --glow-a: rgba(20, 184, 166, 0.22);
+  --glow-b: rgba(2, 132, 199, 0.14);
+  --glow-c: rgba(217, 119, 6, 0.1);
+  --code-bg: #fbfcfd;
+  --tok-kw: #0369a1;
+  --tok-str: #b45309;
+  --tok-num: #c2410c;
+  --tok-com: #6b7a89;
+  --tok-fn: #0f766e;
+  --tok-bi: #0e7490;
+  --tok-lit: #be123c;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-link: var(--link);
+  --color-accent: var(--accent);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* ------------------------------------------------------------------ animations */
+@theme {
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.5s ease both;
+  --animate-float: float 16s ease-in-out infinite;
+  --animate-float-reverse: float 24s ease-in-out infinite reverse;
+  --animate-ping-slow: ping-slow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-grow-x: grow-x 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-blink: blink 1s steps(2, start) infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(6%, 8%, 0) scale(1.08);
+    }
+    66% {
+      transform: translate3d(-5%, 4%, 0) scale(0.94);
+    }
+  }
+  @keyframes ping-slow {
+    75%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.text-gradient {
+  background-image: linear-gradient(90deg, var(--g1), var(--g2), var(--g3), var(--g1));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 9s linear infinite;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ rich text (README sections, notebook markdown) */
+.prose-nb {
+  color: var(--fg);
+  line-height: 1.75;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.prose-nb > * + * {
+  margin-top: 1em;
+}
+.prose-nb h1,
+.prose-nb h2,
+.prose-nb h3,
+.prose-nb h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.prose-nb h1 {
+  font-size: 1.85rem;
+}
+.prose-nb h2 {
+  font-size: 1.4rem;
+  margin-top: 1.4em;
+}
+.prose-nb h3 {
+  font-size: 1.15rem;
+  margin-top: 1.2em;
+}
+.prose-nb a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-nb a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose-nb ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose-nb ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.prose-nb li + li {
+  margin-top: 0.3em;
+}
+.prose-nb li::marker {
+  color: var(--brand);
+}
+.prose-nb strong {
+  font-weight: 700;
+}
+.prose-nb code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+}
+.prose-nb pre {
+  overflow-x: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1em;
+}
+.prose-nb pre code {
+  background: none;
+  padding: 0;
+}
+.prose-nb table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.prose-nb th,
+.prose-nb td {
+  border: 1px solid var(--line);
+  padding: 0.45em 0.8em;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-nb th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+.prose-nb img {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.prose-nb blockquote {
+  border-left: 3px solid var(--brand);
+  padding-left: 1em;
+  color: var(--muted);
+}
+.prose-nb hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.prose-nb .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.3em 0;
+}
+
+/* pandas tables and other HTML outputs */
+.nb-html {
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+.nb-html table {
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+}
+.nb-html th,
+.nb-html td {
+  border: 1px solid var(--line);
+  padding: 0.35em 0.8em;
+  text-align: right;
+  white-space: nowrap;
+}
+.nb-html thead th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+.nb-html tbody tr:hover td,
+.nb-html tbody tr:hover th {
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+}
+
+/* ------------------------------------------------------------------ syntax highlighting (highlight.js classes) */
+.hljs {
+  color: var(--fg);
+}
+.hljs-keyword,
+.hljs-selector-tag {
+  color: var(--tok-kw);
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: var(--tok-str);
+}
+.hljs-number,
+.hljs-meta {
+  color: var(--tok-num);
+}
+.hljs-literal {
+  color: var(--tok-lit);
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--tok-com);
+  font-style: italic;
+}
+.hljs-title,
+.hljs-section {
+  color: var(--tok-fn);
+}
+.hljs-built_in {
+  color: var(--tok-bi);
+}
+.hljs-subst,
+.hljs-params {
+  color: var(--fg);
+}
+.hljs-variable.language_ {
+  color: var(--tok-lit);
+}

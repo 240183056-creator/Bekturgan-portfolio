@@ -1,0 +1,11 @@
+# Analysis versions used with Python 3.12
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.8
+scikit-learn==1.8.0
+jupyterlab>=4,<5
+
+# Used only for optional live data collection
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5

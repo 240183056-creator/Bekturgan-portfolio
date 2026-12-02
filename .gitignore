@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+.DS_Store
+.ipynb_checkpoints
+__pycache__
+*.log
+.env*

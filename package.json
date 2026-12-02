@@ -1,0 +1,33 @@
+{
+  "name": "data-science-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Data Science portfolio of Bekturgan Dyussembaiuly (React + TypeScript + Tailwind CSS)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "content": "tsx scripts/build-content.ts"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "highlight.js": "^11.11.0",
+    "katex": "^0.16.0",
+    "marked": "^18.0.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}
