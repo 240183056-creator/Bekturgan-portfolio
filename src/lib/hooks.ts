@@ -98,11 +98,11 @@ export function useActiveSection(ids: string[]): string | null {
 
 export function useTheme(): [theme: "dark" | "light", toggle: () => void] {
   const [theme, setTheme] = useState<"dark" | "light">(() =>
-    document.documentElement.classList.contains("light") ? "light" : "dark",
+    document.documentElement.classList.contains("dark") ? "dark" : "light",
   );
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.classList.toggle("light", next === "light");
+    document.documentElement.classList.toggle("dark", next === "dark");
     try {
       localStorage.setItem("theme", next);
     } catch {

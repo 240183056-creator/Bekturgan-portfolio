@@ -67,7 +67,7 @@ function ProjectView({ project }: { project: Project }) {
             className="animate-fade-up mt-2 text-4xl leading-tight font-extrabold tracking-tight sm:text-5xl"
             style={{ animationDelay: "140ms" }}
           >
-            <span className="text-gradient">{project.title}</span>
+            {project.title}
           </h1>
           {project.team ? (
             <p className="animate-fade-up mt-3 text-sm font-medium text-accent" style={{ animationDelay: "200ms" }}>

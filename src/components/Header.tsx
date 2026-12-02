@@ -23,7 +23,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-40 border-b bg-bg/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link to="/" className="group flex items-center gap-3 font-semibold" onClick={() => setOpen(false)}>
-          <span className="grid size-9 place-items-center rounded-xl bg-linear-to-br from-[var(--g1)] to-[var(--g2)] text-sm font-extrabold text-brand-ink transition duration-300 group-hover:rotate-12 group-hover:scale-110">
+          <span className="grid size-9 place-items-center rounded-xl bg-brand text-sm font-extrabold text-brand-ink transition duration-300 group-hover:rotate-12 group-hover:scale-110">
             BD
           </span>
           <span className="hidden sm:inline">{profile.name}</span>
@@ -96,7 +96,7 @@ export function Header() {
       ) : null}
 
       <div
-        className="absolute bottom-[-1px] left-0 h-0.5 w-full origin-left bg-linear-to-r from-[var(--g1)] via-[var(--g2)] to-[var(--g3)]"
+        className="absolute bottom-[-1px] left-0 h-0.5 w-full origin-left bg-brand"
         style={{ transform: `scaleX(${progress})` }}
       />
     </header>

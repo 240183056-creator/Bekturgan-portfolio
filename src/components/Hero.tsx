@@ -36,7 +36,7 @@ export function Hero() {
           >
             {firstName}
             <br />
-            <span className="text-gradient">{lastName}</span>
+            <span className="text-link">{lastName}</span>
           </h1>
 
           <p
@@ -78,14 +78,10 @@ export function Hero() {
 
         <Link
           to={`/projects/${chartProject.slug}`}
-          className="animate-fade-up group relative block rounded-3xl border border-line bg-surface/80 p-6 shadow-[0_30px_80px_-40px_var(--glow-a)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-brand/70 sm:p-8"
+          className="animate-fade-up group relative block rounded-3xl border border-line bg-surface/80 p-6 shadow-[0_20px_50px_-30px_var(--glow-a)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-brand/70 sm:p-8"
           style={{ animationDelay: "450ms" }}
           aria-label={`Open project: ${chartProject.title}`}
         >
-          <div
-            aria-hidden="true"
-            className="absolute -inset-px -z-10 rounded-3xl bg-linear-to-br from-[var(--g1)]/30 via-transparent to-[var(--g3)]/30 opacity-60 blur-xl transition-opacity duration-300 group-hover:opacity-100"
-          />
           <p className="text-xs font-semibold tracking-[0.16em] text-link uppercase">A result from my projects</p>
           <h2 className="mt-2 text-lg font-bold">{heroChart.title}</h2>
           <p className="text-xs text-muted">{heroChart.source}</p>

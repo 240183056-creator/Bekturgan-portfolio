@@ -78,7 +78,7 @@ function Timeline({ children }: { children: ReactNode }) {
     <ol ref={ref} data-visible={inView} className="group/timeline relative space-y-10 pl-8">
       <span
         aria-hidden="true"
-        className="absolute top-2 bottom-2 left-[7px] w-0.5 origin-top scale-y-0 rounded-full bg-linear-to-b from-[var(--g1)] to-[var(--g3)] transition-transform duration-[1400ms] ease-out group-data-[visible=true]/timeline:scale-y-100"
+        className="absolute top-2 bottom-2 left-[7px] w-0.5 origin-top scale-y-0 rounded-full bg-brand transition-transform duration-[1400ms] ease-out group-data-[visible=true]/timeline:scale-y-100"
       />
       {children}
     </ol>

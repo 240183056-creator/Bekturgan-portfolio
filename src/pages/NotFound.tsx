@@ -9,7 +9,7 @@ export function NotFound() {
 
   return (
     <section className="animate-fade-in mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-5 pt-24 text-center">
-      <p className="text-gradient text-8xl font-extrabold">404</p>
+      <p className="text-8xl text-link font-extrabold">404</p>
       <h1 className="mt-4 text-2xl font-bold">This page does not exist</h1>
       <p className="mt-2 text-muted">The link may be mistyped or the project was moved.</p>
       <ButtonLink href="/" variant="primary" className="mt-8">

@@ -1,61 +1,61 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ colour tokens
-   Dark is the default. Adding the `light` class to <html> swaps every token. */
+   Light is the default. Adding the `dark` class to <html> swaps every token. */
 :root {
-  color-scheme: dark;
-  --bg: #0a0f14;
-  --surface: #111823;
-  --surface-2: #172130;
-  --line: #223043;
-  --fg: #e8eef5;
-  --muted: #93a1b5;
-  --brand: #2dd4bf; /* teal – fills, bars, focus */
-  --brand-ink: #04211e; /* text on top of --brand */
-  --link: #5eead4; /* teal – text and links */
-  --accent: #fbbf24; /* amber – small highlights only */
-  --g1: #5eead4;
-  --g2: #38bdf8;
-  --g3: #fbbf24;
-  --glow-a: rgba(45, 212, 191, 0.2);
-  --glow-b: rgba(56, 189, 248, 0.16);
-  --glow-c: rgba(251, 191, 36, 0.1);
-  --code-bg: #0d141d;
-  --tok-kw: #7dd3fc;
-  --tok-str: #fcd34d;
-  --tok-num: #fdba74;
-  --tok-com: #64748b;
-  --tok-fn: #5eead4;
-  --tok-bi: #99f6e4;
-  --tok-lit: #fda4af;
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --line: #e4e4e7;
+  --fg: #18181b;
+  --muted: #52525b;
+  --brand: #2563eb; /* the one accent colour: blue */
+  --brand-ink: #ffffff; /* text on top of --brand */
+  --link: #1d4ed8;
+  --accent: #1d4ed8;
+  --g1: #2563eb;
+  --g2: #2563eb;
+  --g3: #2563eb;
+  --glow-a: rgba(37, 99, 235, 0.14);
+  --glow-b: rgba(37, 99, 235, 0.06);
+  --glow-c: rgba(37, 99, 235, 0.04);
+  --code-bg: #f6f8fa;
+  --tok-kw: #cf222e;
+  --tok-str: #0a3069;
+  --tok-num: #0550ae;
+  --tok-com: #6e7781;
+  --tok-fn: #8250df;
+  --tok-bi: #0550ae;
+  --tok-lit: #0550ae;
 }
 
-.light {
-  color-scheme: light;
-  --bg: #f6f8fa;
-  --surface: #ffffff;
-  --surface-2: #eef2f6;
-  --line: #d6dee6;
-  --fg: #0f1a24;
-  --muted: #536171;
-  --brand: #14b8a6;
-  --brand-ink: #03201c;
-  --link: #0b7a6e;
-  --accent: #b45309;
-  --g1: #0d9488;
-  --g2: #0284c7;
-  --g3: #d97706;
-  --glow-a: rgba(20, 184, 166, 0.22);
-  --glow-b: rgba(2, 132, 199, 0.14);
-  --glow-c: rgba(217, 119, 6, 0.1);
-  --code-bg: #fbfcfd;
-  --tok-kw: #0369a1;
-  --tok-str: #b45309;
-  --tok-num: #c2410c;
-  --tok-com: #6b7a89;
-  --tok-fn: #0f766e;
-  --tok-bi: #0e7490;
-  --tok-lit: #be123c;
+.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #111113;
+  --surface-2: #18181b;
+  --line: #27272a;
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  --brand: #2563eb;
+  --brand-ink: #ffffff;
+  --link: #60a5fa;
+  --accent: #60a5fa;
+  --g1: #3b82f6;
+  --g2: #3b82f6;
+  --g3: #3b82f6;
+  --glow-a: rgba(59, 130, 246, 0.22);
+  --glow-b: rgba(59, 130, 246, 0.08);
+  --glow-c: rgba(59, 130, 246, 0.05);
+  --code-bg: #0d1117;
+  --tok-kw: #ff7b72;
+  --tok-str: #a5d6ff;
+  --tok-num: #79c0ff;
+  --tok-com: #8b949e;
+  --tok-fn: #d2a8ff;
+  --tok-bi: #79c0ff;
+  --tok-lit: #79c0ff;
 }
 
 @theme inline {
@@ -135,12 +135,6 @@
   }
 }
 
-@keyframes shimmer {
-  to {
-    background-position: 200% center;
-  }
-}
-
 /* ------------------------------------------------------------------ base */
 @layer base {
   * {
@@ -166,16 +160,6 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
-}
-
-.text-gradient {
-  background-image: linear-gradient(90deg, var(--g1), var(--g2), var(--g3), var(--g1));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: shimmer 9s linear infinite;
 }
 
 .bg-grid {
